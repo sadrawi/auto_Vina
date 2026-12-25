@@ -1,0 +1,7 @@
+streamlit>=1.40
+rdkit>=2024.9.1
+meeko==0.9.0
+gemmi>=0.6.5
+py3Dmol>=2.1.0
+pandas>=2.0
+matplotlib>=3.7

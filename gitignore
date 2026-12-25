@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.pdbqt
+*.sdf
+*.pdb
+!tests/data/*.pdb
+dock_*/
+vina_bin/
+.DS_Store
