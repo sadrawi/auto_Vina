@@ -49,13 +49,31 @@ def vina_version(vina_path):
     return result.stdout.strip().splitlines()[0] if result.stdout else "unknown"
 
 
-def meeko_available():
-    """Meeko ships command line scripts; confirm they are on PATH."""
-    missing = []
+def check_dependencies():
+    """Report anything Meeko needs but pip did not install.
+
+    Meeko 0.9.0 ships no dependency metadata, so pip installs none of its
+    requirements. Worse, it imports gemmi and scipy lazily from inside
+    functions, so a missing one surfaces as a traceback partway through a run
+    rather than at import time. Check up front instead.
+
+    Returns (missing_scripts, missing_modules)."""
+    import importlib.util
+
+    missing_scripts = []
     for script in ("mk_prepare_ligand.py", "mk_prepare_receptor.py", "mk_export.py"):
         if shutil.which(script) is None:
-            missing.append(script)
-    return missing
+            missing_scripts.append(script)
+
+    missing_modules = []
+    for module in ("rdkit", "numpy", "scipy", "gemmi"):
+        try:
+            if importlib.util.find_spec(module) is None:
+                missing_modules.append(module)
+        except (ImportError, ValueError):
+            missing_modules.append(module)
+
+    return missing_scripts, missing_modules
 
 
 def run(cmd, timeout=900):

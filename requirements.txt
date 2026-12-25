@@ -1,7 +1,14 @@
 streamlit>=1.40
-rdkit>=2024.9.1
-meeko==0.9.0
-gemmi>=0.6.5
 py3Dmol>=2.1.0
 pandas>=2.0
 matplotlib>=3.7
+
+# Meeko 0.9.0 declares NO dependencies in its package metadata, so pip installs
+# none of them for you. These four are what its code actually imports on the
+# receptor and ligand preparation paths; scipy and gemmi are both imported
+# lazily inside functions, so the failure only shows up mid-run.
+meeko==0.9.0
+rdkit>=2024.9.1
+numpy>=1.24
+scipy>=1.11
+gemmi>=0.6.5

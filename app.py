@@ -170,9 +170,18 @@ title = D.structure_title(pdb_text)
 if title:
     st.caption(title)
 
-missing = D.meeko_available()
-if missing:
-    st.error("Meeko command line scripts are missing: " + ", ".join(missing))
+missing_scripts, missing_modules = D.check_dependencies()
+
+if missing_modules:
+    st.error(
+        "Missing Python packages: **" + ", ".join(missing_modules) + "**\n\n"
+        "Meeko ships no dependency metadata, so pip does not install these for you. "
+        "Add them to `requirements.txt` and redeploy."
+    )
+    st.stop()
+
+if missing_scripts:
+    st.error("Meeko command line scripts are not on PATH: " + ", ".join(missing_scripts))
     st.stop()
 
 vina_path, vina_label = get_vina()
